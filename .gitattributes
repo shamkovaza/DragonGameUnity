@@ -1,0 +1,33 @@
+# Normalize line endings for text assets (keeps Unity YAML stable across OSes)
+*.cs text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.mat text eol=lf
+*.controller text eol=lf
+*.inputactions text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.uxml text eol=lf
+*.uss text eol=lf
+*.shader text eol=lf
+*.cginc text eol=lf
+*.hlsl text eol=lf
+
+# Binary
+*.glb binary
+*.gltf binary
+*.fbx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.tga binary
+*.psd binary
+*.unitypackage binary
+*.dll binary
+*.exe binary
+*.zip binary
