@@ -466,10 +466,10 @@ public static class BuildValleyZone
         flLight.range = 12f; flLight.intensity = 2.2f; flLight.shadows = LightShadows.None;
         SetF(fl, "baseIntensity", 2.2f);
 
-        // Huts.
+        // Huts. The one at (-2,6) is Nikita's real model (House.prefab from hause.glb).
         Hut(root.transform, new Vector3(-6f, 0f, -6f), 15f);
         Hut(root.transform, new Vector3(16f, 0f, 6f), -40f);
-        Hut(root.transform, new Vector3(-2f, 0f, 6f), 90f);
+        House(root.transform, new Vector3(-2f, 0f, 6f));
 
         // Elder at the fire. Ground height must be sampled at the EXACT spot — the campfire
         // area slopes, reusing fire.y left the figure hovering.
@@ -749,6 +749,32 @@ public static class BuildValleyZone
         // Lantern by each hut (p.5).
         Vector3 lp = hut.transform.position + hut.transform.rotation * new Vector3(2.6f, 0f, 1.6f);
         Lantern(parent, lp);
+    }
+
+    /// <summary>
+    /// Nikita's house model (Assets/Prefabs/House.prefab, imported from hause.glb by glTFast;
+    /// the prefab root has its pivot at ground centre, footprint ~7.0 x 7.4 m, height ~3.7 m).
+    /// Faces the village green (6,0). Falls back to the procedural Hut if the prefab is missing.
+    /// </summary>
+    static void House(Transform parent, Vector3 groundPos)
+    {
+        var pf = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/House.prefab");
+        if (pf == null) { Hut(parent, groundPos, 90f); return; }
+        var inst = (GameObject)PrefabUtility.InstantiatePrefab(pf);
+        inst.transform.SetParent(parent, false);
+        float h = ZoneAnchor.Height(groundPos.x, groundPos.z);
+        inst.transform.position = new Vector3(groundPos.x, h, groundPos.z);
+        var toGreen = new Vector3(6f - groundPos.x, 0f, 0f - groundPos.z).normalized;
+        inst.transform.rotation = Quaternion.LookRotation(toGreen, Vector3.up);
+        Occupy(inst.transform.position);
+        // Occupy the four eave corners so bushes/flowers keep clear of the house.
+        var r = inst.transform.rotation;
+        foreach (var off in new[] { new Vector3(3.9f, 0f, 4.4f), new Vector3(-3.9f, 0f, 4.4f),
+                                    new Vector3(3.9f, 0f, -4.4f), new Vector3(-3.9f, 0f, -4.4f) })
+            Occupy(inst.transform.position + r * off);
+        // Lantern at the far side, away from the green (the old hut-90 spot would be under the eave).
+        var outDir = new Vector3(groundPos.x - 6f, 0f, groundPos.z).normalized;
+        Lantern(parent, groundPos + outDir * 5.6f);
     }
 
     static void Lantern(Transform parent, Vector3 groundPos)

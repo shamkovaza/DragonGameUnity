@@ -12,7 +12,7 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class SetupCameraControls
 {
-    const string ScenePath = "Assets/Scenes/SampleScene.unity";
+    const string ScenePath = "Assets/Scenes/Valley.unity";
     const string DragonName = "DragonPerson";
     const string PrefabPath = "Assets/Prefabs/DragonPerson.prefab";
     const string MarkerName = "CameraControls.done";
